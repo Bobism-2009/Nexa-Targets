@@ -13,8 +13,8 @@ NexaC hello.nxa --target arm64-linux
 
 | Target | Platform | Status |
 |---|---|---|
-| [`arm64-linux`](arm64-linux/) | 64-bit ARM Linux (AArch64): Raspberry Pi OS 64-bit, ARM servers, Linux VMs on Apple Silicon | 1.5.1 |
-| [`mips32-linux`](mips32-linux/) | 32-bit little-endian MIPS Linux (mipsel, MIPS32r2, soft float): MT7621/MT7628 routers, OpenWrt `ramips` | 1.0.1 |
+| [`arm64-linux`](arm64-linux/) | 64-bit ARM Linux (AArch64): Raspberry Pi OS 64-bit, ARM servers, Linux VMs on Apple Silicon | 1.6.0 |
+| [`mips32-linux`](mips32-linux/) | 32-bit little-endian MIPS Linux (mipsel, MIPS32r2, soft float): MT7621/MT7628 routers, OpenWrt `ramips` | 1.1.0 |
 
 ## How a target works
 
@@ -73,7 +73,9 @@ A target is a directory holding:
   and the compiler flags. A library can carry `"when": ["std/inline"]`: it is
   then built, and linked, only for a program that includes one of those
   modules -- the first such program builds it -- so a large library few
-  programs need stays off everyone else's first build. See
+  programs need stays off everyone else's first build. `"when"` also takes
+  `"exceptions"` and `"no-exceptions"`, for a library only programs that do,
+  or do not, throw should link. See
   [`arm64-linux/target.json`](arm64-linux/target.json).
 - `lists/` — one source path per line, relative to each library's root.
 - `sources/` — the source itself.

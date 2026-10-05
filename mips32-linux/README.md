@@ -94,6 +94,22 @@ musl on 32-bit platforms renames `dlsym` to `__dlsym_time64`, whose stub
 calls `__dlsym_redir_time64`; `tls/openssl-shim.c` replaces that one too, so
 HTTPS finds its OpenSSL calls here as it does on arm64-linux.
 
+## Programs that never throw
+
+libc++'s compiled core is here twice: `c++`, built with exceptions, and
+`c++-nx`, the same files built with `-fno-exceptions` and linked first for a
+program that has no `try`, `catch` or `throw` (NexaC knows; `"when":
+["no-exceptions"]` in `target.json`). `operator new` in the first can throw
+`bad_alloc`, which alone brought the unwinder and the exception runtime into
+every program that allocated anything; in the second it cannot, and such a
+program links none of it. A program that does throw gets them as before --
+without the C++ name demangler, which libc++abi used only to print the type of
+an uncaught exception (`-DLIBCXXABI_NON_DEMANGLING_TERMINATE`). Nexa prints
+its own `Uncaught error:` line and never reached it.
+
+A program that fills a list and builds a string went from 267 KB to 61 KB;
+one that throws and catches, to 120 KB.
+
 ## Regenerating
 
 `sources/` and `lists/` are produced by

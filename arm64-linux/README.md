@@ -119,6 +119,22 @@ on every Linux. A Raspberry Pi 4 or 5 HDMI port takes no ordinary 16-bit
 audio, only IEC958 frames, and Nexa's runtime builds those when a card asks
 for them, the same way the Pi's own sound library does.
 
+## Programs that never throw
+
+libc++'s compiled core is here twice: `c++`, built with exceptions, and
+`c++-nx`, the same files built with `-fno-exceptions` and linked first for a
+program that has no `try`, `catch` or `throw` (NexaC knows; `"when":
+["no-exceptions"]` in `target.json`). `operator new` in the first can throw
+`bad_alloc`, which alone brought the unwinder and the exception runtime into
+every program that allocated anything; in the second it cannot, and such a
+program links none of it. A program that does throw gets them as before --
+without the C++ name demangler, which libc++abi used only to print the type of
+an uncaught exception (`-DLIBCXXABI_NON_DEMANGLING_TERMINATE`). Nexa prints
+its own `Uncaught error:` line and never reached it.
+
+A program that fills a list and builds a string went from 209 KB to 43 KB;
+one that throws and catches, to 78 KB.
+
 ## Regenerating
 
 `sources/` and `lists/` are produced by
