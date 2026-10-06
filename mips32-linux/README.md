@@ -41,6 +41,7 @@ C type it names, and here that is 32 bits, as on any 32-bit platform.
 - **The whole C++ standard library** for `inline_cpp!`, plus musl's Linux
   system calls and the kernel's own headers, so inline C++ can reach GPIO, I2C,
   a serial port or a network interface the way any Linux program does
+- **`std/term`** — terminal colour, cursor control and raw key input (termios).
 - **HTTPS** in `std/network`, TLS 1.2 and 1.3, checked against the device's
   trusted roots: `/etc/ssl/certs/ca-certificates.crt` (on OpenWrt, from the
   `ca-bundle` package), the other distributions' usual bundles, or

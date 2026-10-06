@@ -1,6 +1,6 @@
 {
   "name": "mips32-linux",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "32-bit little-endian MIPS Linux (mipsel, MIPS32r2, soft float): static programs, built against musl from source",
   "os": "linux",
   "triple": "mipsel-linux-musl",
@@ -8,7 +8,7 @@
   "exceptions": true,
 
   "modules": ["std/io", "std/math", "std/os", "std/file", "std/random", "std/crypto",
-              "std/json", "std/time", "std/thread", "std/network", "std/inline"],
+              "std/json", "std/time", "std/thread", "std/network", "std/inline", "std/term"],
 
   "libraries": [
     {

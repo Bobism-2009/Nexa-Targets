@@ -30,6 +30,7 @@ docker run --rm -v "$PWD:/w" alpine /w/hello
 - **Modules:** `std/io`, `std/math`, `std/os`, `std/file`, `std/random`,
   `std/crypto`, `std/json`, `std/time`, `std/thread`, `std/network`,
   `std/inline`, `std/gfx`, `std/ui`
+- **`std/term`** — terminal colour, cursor control and raw key input — works here too.
 - **Windows and sound** in `std/gfx`: X11 is built into the program, so it
   opens a window on any X server -- or, on a Wayland desktop such as
   Raspberry Pi OS's, through XWayland -- with no X libraries installed. Sound
