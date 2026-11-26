@@ -101,8 +101,16 @@ knows; it is the same runtime a desktop Linux program gets.
 The `tls` library is built only for programs that include `std/network`, the
 first time one is built (about 6 more seconds on Linux), and is listed before
 `c` in `target.json` so the linker takes the shim's `dlopen` over musl's. A
-program that includes `std/network` but makes no HTTPS request carries none of
-it.
+program that includes `std/network` but makes no HTTP client call (`http.get`
+and the rest, `http.request`) carries none of it -- a client carries it for
+`http://` URLs too, since the same code serves both.
+
+mbedTLS is built for a client that checks the server and nothing else
+(`tls/nexa-mbedtls-config.h`): TLS 1.2 and 1.3, ECDHE with RSA or ECDSA
+certificates, AES-GCM, ChaCha20-Poly1305 and AES-CBC, P-256, P-384, P-521 and
+X25519. Server code, DTLS, pre-shared keys, static RSA and DH key exchange, old
+ciphers and curves, certificate writing, debug output and self-tests are left
+out: an HTTPS program is 330 KB, where it was 604 KB.
 
 ## How windows work here
 

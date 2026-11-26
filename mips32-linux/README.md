@@ -47,7 +47,8 @@ C type it names, and here that is 32 bits, as on any 32-bit platform.
   `ca-bundle` package), the other distributions' usual bundles, or
   `SSL_CERT_FILE` / `SSL_CERT_DIR`. An expired, self-signed or wrong-host
   certificate fails with `TLS certificate verify failed` before anything is
-  sent. It works as [arm64-linux's does](../arm64-linux/README.md#how-https-works-here).
+  sent. It works as [arm64-linux's does](../arm64-linux/README.md#how-https-works-here),
+  with the same client-only mbedTLS: an HTTPS program is 422 KB, where it was 732 KB.
 - **C++ exceptions**, so `io.to_int`, `Result` and `try`/`catch` work
 
 **Not supported**, and refused by NexaC before it compiles anything:
