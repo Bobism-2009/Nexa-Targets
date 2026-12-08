@@ -26,9 +26,9 @@ Linux -- old or new glibc, Alpine, a `FROM scratch` container -- with nothing
 installed. A glibc build (NexaC's default on Linux) needs the glibc it was
 built against, or a newer one, on the machine it runs on.
 
-Hello world is 3,712 bytes with nothing else needed, against 5,336 for
-NexaC's glibc build plus the glibc it loads: musl's startup, `puts` and the
-flush at exit, and nothing else. It starts faster too, with no dynamic loader
+Hello world is 3,820 bytes with nothing else needed (3,712 with `"relro":
+false` in nexapkg.json), against 4,104 for NexaC's glibc build plus the glibc
+it loads: musl's startup, `puts` and the flush at exit, and nothing else. It starts faster too, with no dynamic loader
 to run. A loop building strings and filling a map ran in 0.36s, against 0.44s
 on glibc.
 
