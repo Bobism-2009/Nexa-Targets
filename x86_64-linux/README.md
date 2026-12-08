@@ -23,16 +23,21 @@ an x86-64 Linux machine is a musl one -- `NexaC build`, `NexaC main.nxa` and
 
 A **static** executable: its C library is inside it, so it runs on any x86-64
 Linux -- old or new glibc, Alpine, a `FROM scratch` container -- with nothing
-installed. A glibc build (NexaC's default on Linux) is smaller but needs the
-glibc it was built against, or a newer one, on the machine it runs on.
+installed. A glibc build (NexaC's default on Linux) needs the glibc it was
+built against, or a newer one, on the machine it runs on.
 
-Hello world is 4,880 bytes with nothing else needed, against 5,336 for
-NexaC's glibc build plus the glibc it loads. It starts faster too, with no
-dynamic loader to run. A program that allocates in a hot loop, building
-strings or filling maps, runs slower: musl's malloc takes 1.3 to 2 times
-glibc's time there. Programs that use exceptions or several std modules carry
-their C++ runtime inside, so they are larger than a glibc build that
-shares the system's.
+Hello world is 3,712 bytes with nothing else needed, against 5,336 for
+NexaC's glibc build plus the glibc it loads: musl's startup, `puts` and the
+flush at exit, and nothing else. It starts faster too, with no dynamic loader
+to run. A loop building strings and filling a map ran in 0.36s, against 0.44s
+on glibc.
+
+A program that cannot throw links libc++abi built without exceptions and no
+unwinder (see [arm64-linux](../arm64-linux/README.md#programs-that-never-throw)):
+NexaC's everyday test program is 96.9 KB. It is 59 KB on glibc, whose
+`printf`, `malloc` and `strtod` live in the system's libc.so instead of in the
+program. One that throws C++ exceptions carries the unwinder too: about 64 KB
+for a few lines of `inline_cpp!` with a try/catch.
 
 Everything else is [arm64-linux](../arm64-linux/README.md)'s, built for x86-64
 instead: the same modules (all but `std/gfx3d` and `std/dll`), HTTPS through

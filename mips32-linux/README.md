@@ -112,6 +112,16 @@ its own `Uncaught error:` line and never reached it.
 A program that fills a list and builds a string went from 267 KB to 61 KB;
 one that throws and catches, to 120 KB.
 
+libc++abi is here twice too (1.4.0): `c++abi-nx` is built the way its CMake
+builds it with `LIBCXXABI_ENABLE_EXCEPTIONS` off -- `cxa_noexception.cpp` in
+place of the throwing and the personality routine -- and the unwinder is
+linked only for a program that throws. The exception-built libc++abi's
+static-initialisation guard, which every program with a function-local static
+calls, still named the personality routine, and through it the unwinder.
+musl is built `-Oz`, and NexaC drops a stripped program's section headers,
+which the kernel never reads. NexaC's everyday test program, which cannot throw, went
+from 213.2 KB to 143.2 KB; hello world is 8,120 bytes.
+
 ## Regenerating
 
 `sources/` and `lists/` are produced by

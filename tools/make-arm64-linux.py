@@ -130,6 +130,10 @@ LIBCXXABI_SRC = [
     'stdlib_exception.cpp', 'stdlib_stdexcept.cpp', 'stdlib_typeinfo.cpp', 'cxa_demangle.cpp',
     'cxa_thread_atexit.cpp',
 ]
+# libc++abi as its CMake builds it with LIBCXXABI_ENABLE_EXCEPTIONS off, for a
+# program that cannot throw: cxa_noexception.cpp in place of the throwing and
+# the personality routine, so nothing names the unwinder.
+LIBCXXABI_NX_SRC = [f for f in LIBCXXABI_SRC if f not in ('cxa_exception.cpp', 'cxa_personality.cpp')] +     ['cxa_noexception.cpp']
 # EHABI is 32-bit ARM's, SEH is Windows', sjlj/wasm/AIX are other platforms'.
 LIBUNWIND_SRC = [
     'libunwind.cpp', 'UnwindLevel1.c', 'UnwindLevel1-gcc-ext.c',
@@ -605,6 +609,17 @@ def build_llvm_libc(llvm):
 
 # --- libc++, libc++abi, libunwind --------------------------------------------------
 
+def build_cxxabi_nx(llvm):
+    A = os.path.join(llvm, 'libcxxabi', 'src')
+    copy(os.path.join(A, 'cxa_noexception.cpp'), os.path.join(SRC, 'libcxxabi', 'src', 'cxa_noexception.cpp'))
+    write_list('libcxxabi-nx.txt', [
+        'libc++abi for a program that cannot throw, as its CMake builds it with',
+        'LIBCXXABI_ENABLE_EXCEPTIONS off: cxa_noexception.cpp in place of',
+        'cxa_exception.cpp and cxa_personality.cpp, so neither the personality',
+        'routine nor the unwinder is linked. Relative to sources/libcxxabi.',
+    ], ['src/' + f for f in LIBCXXABI_NX_SRC])
+
+
 def build_cxx(llvm):
     L = os.path.join(llvm, 'libcxx')
     x_out = os.path.join(SRC, 'libcxx')
@@ -637,6 +652,7 @@ def build_cxx(llvm):
     for f in os.listdir(os.path.join(A, 'src')):
         if f.endswith(('.h', '.inc')) or f in LIBCXXABI_SRC:
             copy(os.path.join(A, 'src', f), os.path.join(a_out, 'src', f))
+    build_cxxabi_nx(llvm)
     copytree(os.path.join(A, 'src', 'demangle'), os.path.join(a_out, 'src', 'demangle'))
     copy(os.path.join(A, 'LICENSE.TXT'), os.path.join(a_out, 'LICENSE.TXT'))
     write_list('libcxxabi.txt', [

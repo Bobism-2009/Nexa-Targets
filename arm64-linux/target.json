@@ -1,6 +1,6 @@
 {
   "name": "arm64-linux",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "64-bit ARM Linux (AArch64): static programs, built against musl from source",
   "os": "linux",
   "triple": "aarch64-linux-musl",
@@ -23,7 +23,7 @@
         "-isystem", "{target}/sources/linux-headers/include", "-isystem", "{resource}",
         "-I", "{target}/sources/mbedtls/include", "-I", "{target}/sources/mbedtls/library",
         "-I", "{target}/tls", "-DMBEDTLS_USER_CONFIG_FILE=<nexa-mbedtls-config.h>",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -41,7 +41,7 @@
         "-I", "{root}/src/xcms", "-I", "{root}/src/xkb", "-I", "{root}/src/xlibi18n",
         "-DHAVE_CONFIG_H", "-D_DEFAULT_SOURCE", "-D_BSD_SOURCE", "-DHAS_FCHOWN", "-DHAS_STICKY_DIR_BIT",
         "-DX11_t", "-DTRANS_CLIENT",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -59,7 +59,7 @@
         "-I", "{root}/src/xcms", "-I", "{root}/src/xkb", "-I", "{root}/src/xlibi18n",
         "-DHAVE_CONFIG_H", "-D_DEFAULT_SOURCE", "-D_BSD_SOURCE", "-DHAS_FCHOWN", "-DHAS_STICKY_DIR_BIT",
         "-DXIM_t", "-DTRANS_CLIENT",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -77,7 +77,7 @@
         "-I", "{root}/src/xcms", "-I", "{root}/src/xkb", "-I", "{root}/src/xlibi18n",
         "-DHAVE_CONFIG_H", "-D_DEFAULT_SOURCE", "-D_BSD_SOURCE", "-DHAS_FCHOWN", "-DHAS_STICKY_DIR_BIT",
         "-DXCMSDIR=\"/usr/share/X11\"",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -92,7 +92,7 @@
         "-isystem", "{target}/sources/linux-headers/include", "-isystem", "{resource}",
         "-isystem", "{target}/sources/x11/include",
         "-I", "{root}/src", "-DHAVE_CONFIG_H",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -107,7 +107,7 @@
         "-isystem", "{target}/sources/linux-headers/include", "-isystem", "{resource}",
         "-isystem", "{target}/sources/x11/include",
         "-I", "{root}", "-I", "{root}/include", "-DHAVE_CONFIG_H",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -122,7 +122,7 @@
         "-isystem", "{target}/sources/linux-headers/include", "-isystem", "{resource}",
         "-isystem", "{target}/sources/x11/include",
         "-I", "{root}", "-I", "{root}/include", "-DHAVE_CONFIG_H",
-        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-w"
+        "-O2", "-ffunction-sections", "-fdata-sections", "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -135,9 +135,9 @@
         "-I", "{target}/sources/musl-gen/src/internal",
         "-I", "{root}/src/include", "-I", "{root}/src/internal",
         "-I", "{target}/sources/musl-gen/include", "-I", "{root}/include",
-        "-Os", "-fomit-frame-pointer", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-ffunction-sections", "-fdata-sections", "-fno-stack-protector",
-        "-Werror=implicit-function-declaration", "-Werror=implicit-int", "-w"
+        "-Oz", "-fomit-frame-pointer", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
+        "-ffunction-sections", "-fdata-sections", "-fno-stack-protector", "-fno-ident",
+        "-Werror=implicit-function-declaration", "-Werror=implicit-int", "-fno-ident", "-w"
       ]
     },
     {
@@ -150,7 +150,7 @@
         "-isystem", "{target}/sources/musl/arch/aarch64", "-isystem", "{target}/sources/musl/arch/generic",
         "-isystem", "{resource}",
         "-O2", "-fno-builtin", "-fomit-frame-pointer", "-ffunction-sections", "-fdata-sections",
-        "-mno-outline-atomics", "-w"
+        "-mno-outline-atomics", "-fno-ident", "-w"
       ]
     },
     {
@@ -168,7 +168,7 @@
         "-I", "{root}/src", "-I", "{target}/sources/llvm-libc",
         "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI", "-DNDEBUG",
         "-O2", "-fno-exceptions", "-frtti", "-mno-outline-atomics",
-        "-ffunction-sections", "-fdata-sections", "-w"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
       ]
     },
     {
@@ -185,7 +185,7 @@
         "-I", "{root}/src", "-I", "{target}/sources/llvm-libc",
         "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI", "-DNDEBUG",
         "-O2", "-fexceptions", "-frtti", "-mno-outline-atomics",
-        "-ffunction-sections", "-fdata-sections", "-w"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
       ]
     },
     {
@@ -203,11 +203,12 @@
         "-I", "{root}/src", "-I", "{target}/sources/llvm-libc",
         "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI", "-DNDEBUG",
         "-O2", "-fexceptions", "-frtti", "-mno-outline-atomics",
-        "-ffunction-sections", "-fdata-sections", "-w"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
       ]
     },
     {
       "name": "c++abi",
+      "when": ["exceptions"],
       "root": "sources/libcxxabi",
       "files": "lists/libcxxabi.txt",
       "flags": [
@@ -219,11 +220,29 @@
         "-I", "{root}/include", "-I", "{root}/src", "-I", "{target}/sources/libcxx/src",
         "-D_LIBCXXABI_BUILDING_LIBRARY", "-DLIBCXXABI_NON_DEMANGLING_TERMINATE", "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXXABI_USE_LLVM_UNWINDER",
         "-DNDEBUG", "-O2", "-fexceptions", "-frtti", "-mno-outline-atomics",
-        "-ffunction-sections", "-fdata-sections", "-w"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
+      ]
+    },
+    {
+      "name": "c++abi-nx",
+      "when": ["no-exceptions"],
+      "root": "sources/libcxxabi",
+      "files": "lists/libcxxabi-nx.txt",
+      "flags": [
+        "-std=c++23", "-nostdinc", "-nostdinc++",
+        "-isystem", "{target}/sources/libcxx-gen", "-isystem", "{target}/sources/libcxx/include",
+        "-isystem", "{target}/sources/libunwind/include", "-isystem", "{resource}",
+        "-isystem", "{target}/sources/musl/include", "-isystem", "{target}/sources/musl-gen/include",
+        "-isystem", "{target}/sources/musl/arch/aarch64", "-isystem", "{target}/sources/musl/arch/generic",
+        "-I", "{root}/include", "-I", "{root}/src", "-I", "{target}/sources/libcxx/src",
+        "-D_LIBCXXABI_BUILDING_LIBRARY", "-DLIBCXXABI_NON_DEMANGLING_TERMINATE", "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXXABI_USE_LLVM_UNWINDER",
+        "-DNDEBUG", "-O2", "-fno-exceptions", "-frtti", "-mno-outline-atomics",
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
       ]
     },
     {
       "name": "unwind",
+      "when": ["exceptions"],
       "root": "sources/libunwind",
       "files": "lists/libunwind.txt",
       "flags": [
@@ -234,7 +253,7 @@
         "-isystem", "{target}/sources/musl/arch/aarch64", "-isystem", "{target}/sources/musl/arch/generic",
         "-I", "{root}/include", "-D_LIBUNWIND_IS_NATIVE_ONLY", "-DNDEBUG",
         "-O2", "-fno-exceptions", "-fno-rtti", "-funwind-tables", "-mno-outline-atomics",
-        "-ffunction-sections", "-fdata-sections", "-w"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w"
       ]
     }
   ],

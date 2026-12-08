@@ -1,6 +1,6 @@
 {
   "name": "mips32-linux",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "32-bit little-endian MIPS Linux (mipsel, MIPS32r2, soft float): static programs, built against musl from source",
   "os": "linux",
   "triple": "mipsel-linux-musl",
@@ -23,7 +23,7 @@
         "-isystem", "{target}/sources/linux-headers/include", "-isystem", "{resource}",
         "-I", "{target}/sources/mbedtls/include", "-I", "{target}/sources/mbedtls/library",
         "-I", "{target}/tls", "-DMBEDTLS_USER_CONFIG_FILE=<nexa-mbedtls-config.h>", "-O2",
-        "-ffunction-sections", "-fdata-sections", "-w", "-march=mips32r2", "-msoft-float", "-fno-pic"
+        "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w", "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     },
     {
@@ -35,9 +35,9 @@
         "-I", "{root}/arch/mips", "-I", "{root}/arch/generic",
         "-I", "{target}/sources/musl-gen/src/internal", "-I", "{root}/src/include",
         "-I", "{root}/src/internal", "-I", "{target}/sources/musl-gen/include", "-I", "{root}/include",
-        "-Os", "-fomit-frame-pointer", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-ffunction-sections", "-fdata-sections", "-fno-stack-protector",
-        "-Werror=implicit-function-declaration", "-Werror=implicit-int", "-w", "-march=mips32r2",
+        "-Oz", "-fomit-frame-pointer", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
+        "-ffunction-sections", "-fdata-sections", "-fno-stack-protector", "-fno-ident",
+        "-Werror=implicit-function-declaration", "-Werror=implicit-int", "-fno-ident", "-w", "-march=mips32r2",
         "-msoft-float"
       ]
     },
@@ -49,7 +49,7 @@
         "-nostdinc", "-isystem", "{target}/sources/musl/include",
         "-isystem", "{target}/sources/musl-gen/include", "-isystem", "{target}/sources/musl/arch/mips",
         "-isystem", "{target}/sources/musl/arch/generic", "-isystem", "{resource}", "-O2",
-        "-fno-builtin", "-fomit-frame-pointer", "-ffunction-sections", "-fdata-sections", "-w",
+        "-fno-builtin", "-fomit-frame-pointer", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w",
         "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     },
@@ -66,7 +66,7 @@
         "-isystem", "{target}/sources/musl/arch/generic",
         "-isystem", "{target}/sources/linux-headers/include", "-I", "{root}/src",
         "-I", "{target}/sources/llvm-libc", "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI",
-        "-DNDEBUG", "-O2", "-fno-exceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-w",
+        "-DNDEBUG", "-O2", "-fno-exceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w",
         "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     },
@@ -82,7 +82,7 @@
         "-isystem", "{target}/sources/musl/arch/generic",
         "-isystem", "{target}/sources/linux-headers/include", "-I", "{root}/src",
         "-I", "{target}/sources/llvm-libc", "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI",
-        "-DNDEBUG", "-O2", "-fexceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-w",
+        "-DNDEBUG", "-O2", "-fexceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w",
         "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     },
@@ -99,12 +99,13 @@
         "-isystem", "{target}/sources/musl/arch/generic",
         "-isystem", "{target}/sources/linux-headers/include", "-I", "{root}/src",
         "-I", "{target}/sources/llvm-libc", "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXX_BUILDING_LIBCXXABI",
-        "-DNDEBUG", "-O2", "-fexceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-w",
+        "-DNDEBUG", "-O2", "-fexceptions", "-frtti", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w",
         "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     },
     {
       "name": "c++abi",
+      "when": ["exceptions"],
       "root": "sources/libcxxabi",
       "files": "lists/libcxxabi.txt",
       "flags": [
@@ -115,12 +116,30 @@
         "-isystem", "{target}/sources/musl/arch/generic", "-I", "{root}/include", "-I", "{root}/src",
         "-I", "{target}/sources/libcxx/src", "-D_LIBCXXABI_BUILDING_LIBRARY", "-DLIBCXXABI_NON_DEMANGLING_TERMINATE",
         "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXXABI_USE_LLVM_UNWINDER", "-DNDEBUG", "-O2", "-fexceptions",
-        "-frtti", "-ffunction-sections", "-fdata-sections", "-w", "-march=mips32r2", "-msoft-float",
+        "-frtti", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w", "-march=mips32r2", "-msoft-float",
+        "-fno-pic"
+      ]
+    },
+    {
+      "name": "c++abi-nx",
+      "when": ["no-exceptions"],
+      "root": "sources/libcxxabi",
+      "files": "lists/libcxxabi-nx.txt",
+      "flags": [
+        "-std=c++23", "-nostdinc", "-nostdinc++", "-isystem", "{target}/sources/libcxx-gen",
+        "-isystem", "{target}/sources/libcxx/include", "-isystem", "{target}/sources/libunwind/include",
+        "-isystem", "{resource}", "-isystem", "{target}/sources/musl/include",
+        "-isystem", "{target}/sources/musl-gen/include", "-isystem", "{target}/sources/musl/arch/mips",
+        "-isystem", "{target}/sources/musl/arch/generic", "-I", "{root}/include", "-I", "{root}/src",
+        "-I", "{target}/sources/libcxx/src", "-D_LIBCXXABI_BUILDING_LIBRARY", "-DLIBCXXABI_NON_DEMANGLING_TERMINATE",
+        "-D_LIBCPP_BUILDING_LIBRARY", "-DLIBCXXABI_USE_LLVM_UNWINDER", "-DNDEBUG", "-O2", "-fno-exceptions",
+        "-frtti", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w", "-march=mips32r2", "-msoft-float",
         "-fno-pic"
       ]
     },
     {
       "name": "unwind",
+      "when": ["exceptions"],
       "root": "sources/libunwind",
       "files": "lists/libunwind.txt",
       "flags": [
@@ -129,7 +148,7 @@
         "-isystem", "{target}/sources/musl/include", "-isystem", "{target}/sources/musl-gen/include",
         "-isystem", "{target}/sources/musl/arch/mips", "-isystem", "{target}/sources/musl/arch/generic",
         "-I", "{root}/include", "-D_LIBUNWIND_IS_NATIVE_ONLY", "-DNDEBUG", "-O2", "-fno-exceptions",
-        "-fno-rtti", "-funwind-tables", "-ffunction-sections", "-fdata-sections", "-w",
+        "-fno-rtti", "-funwind-tables", "-ffunction-sections", "-fdata-sections", "-fno-ident", "-w",
         "-march=mips32r2", "-msoft-float", "-fno-pic"
       ]
     }
